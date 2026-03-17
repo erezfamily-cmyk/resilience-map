@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מרכזי חוסן - משרד הבריאות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.4.0.min.js" integrity="sha256-KEmPoupLpFyGMyGAiOsiNDbKDKAvxXAn/W+oQa0ZAfk=" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --theme-100: #EBFAF8;
+      --theme-200: #CEF2EE;
+      --theme-300: #70CCC1;
+      --theme-400: #1D8277;
+      --theme-500: #27665F;
+      --surface-100: #FFFFFF;
+      --surface-200: #F8FAFE;
+      --surface-300: #F0F4FC;
+      --surface-400: #DDDFE4;
+      --surface-500: #BCBEC2;
+      --text-300: #8991AC;
+      --text-400: #5E6783;
+      --text-500: #394159;
+      --text-600: #1B2030;
+      --shadow-card: 0 1px 12px rgba(87,84,84,0.13);
+      --shadow-hover: 0px 4px 8px rgba(27,32,48,0.12);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Rubik', sans-serif;
+      background: var(--surface-200);
+      color: var(--text-500);
+      direction: rtl;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Header ── */
+    .moh-header {
+      background: var(--surface-100);
+      border-bottom: 1px solid var(--surface-400);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1318px;
+      margin: 0 auto;
+      padding: 0 48px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+    .logo-emblem {
+      width: 48px;
+      height: 48px;
+      background: var(--theme-400);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-emblem svg { width: 28px; height: 28px; fill: white; }
+    .logo-text { border-right: 1px solid var(--surface-400); padding-right: 14px; }
+    .logo-text .gov  { font-size: 11px; color: var(--text-400); letter-spacing: 0.04em; }
+    .logo-text .dept { font-size: 15px; font-weight: 700; color: var(--text-600); }
+    .header-badge {
+      background: var(--theme-100);
+      color: var(--theme-500);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--theme-200);
+    }
+    .header-teal-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--theme-400) 0%, var(--theme-300) 100%);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, var(--theme-500) 0%, var(--theme-400) 60%, var(--theme-300) 100%);
+      color: white;
+      padding: 56px 48px 48px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.88;
+      max-width: 560px;
+      margin: 0 auto 36px;
+    }
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      padding: 20px 32px;
+      min-width: 140px;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+
+    /* ── Map Section ── */
+    .map-section {
+      max-width: 1318px;
+      margin: 0 auto;
+      padding: 40px 48px 0;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-600);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--text-400);
+      margin-bottom: 24px;
+    }
+    .map-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--surface-400);
+      background: white;
+    }
+
+    /* ── Legend pills ── */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--surface-300);
+      background: var(--surface-100);
+    }
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1.5px solid;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── Centers Cards ── */
+    .cards-section {
+      max-width: 1318px;
+      margin: 0 auto;
+      padding: 40px 48px 64px;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .center-card {
+      background: var(--surface-100);
+      border: 1px solid var(--surface-400);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.3s, border-color 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .center-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--theme-300);
+    }
+    .card-header-bar {
+      height: 6px;
+    }
+    .card-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-600);
+    }
+    .card-city {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.85rem;
+      color: var(--theme-500);
+      font-weight: 500;
+      background: var(--theme-100);
+      padding: 3px 10px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+    .card-address {
+      font-size: 0.88rem;
+      color: var(--text-400);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .card-row {
+      font-size: 0.88rem;
+      color: var(--text-500);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card-row a {
+      color: var(--theme-500);
+      text-decoration: none;
+    }
+    .card-row a:hover { text-decoration: underline; }
+    .card-coverage {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--surface-300);
+      font-size: 0.82rem;
+      color: var(--text-400);
+    }
+    .coverage-tag {
+      display: inline-block;
+      background: var(--surface-300);
+      border-radius: 8px;
+      padding: 2px 8px;
+      margin: 2px;
+      font-size: 0.78rem;
+      color: var(--text-500);
+    }
+
+    /* ── Footer ── */
+    .moh-footer {
+      background: var(--text-600);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 28px 48px;
+      font-size: 0.85rem;
+    }
+    .moh-footer a {
+      color: var(--theme-300);
+      text-decoration: none;
+    }
+    .moh-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .header-inner { padding: 0 20px; height: 60px; }
+      .hero { padding: 36px 20px 32px; }
+      .hero h1 { font-size: 1.8rem; }
+      .map-section, .cards-section { padding-inline: 16px; }
+      .stat-card { padding: 16px 20px; min-width: 110px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="moh-header">
+  <div class="header-inner">
+    <div class="logo-block">
+      <div class="logo-emblem">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <div class="gov">מדינת ישראל</div>
+        <div class="dept">משרד הבריאות</div>
+      </div>
+    </div>
+    <span class="header-badge">מרכזי חוסן</span>
+  </div>
+  <div class="header-teal-bar"></div>
+</header>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <h1>מרכזי חוסן בישראל</h1>
+  <p>מרכזי התמיכה הקהילתיים של משרד הבריאות — עזרה נפשית ורגשית לפרטים ולמשפחות</p>
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num">15</span>
+      <span class="stat-label">מרכזי חוסן</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">365</span>
+      <span class="stat-label">ערים בכיסוי</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">*5486</span>
+      <span class="stat-label">קו חירום</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Map ── -->
+<section class="map-section">
+  <h2 class="section-title">מפת מרכזי החוסן</h2>
+  <p class="section-sub">לחצו על נקודה במפה לפרטי המרכז. נקודות קטנות — ערים בתחום הכיסוי.</p>
+  <div class="map-wrapper">
+    <div>                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+                        <div id="742b71e1-30ec-44db-9b29-9df0749edf16" class="plotly-graph-div" style="height:600px; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("742b71e1-30ec-44db-9b29-9df0749edf16")) {                    Plotly.newPlot(                        "742b71e1-30ec-44db-9b29-9df0749edf16",                        [{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d7\u05d5\u05e3 \u05d0\u05e9\u05e7\u05dc\u05d5\u05df\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.6731584,31.5909454,31.7399419,31.5886771,31.7168321,31.6221558,31.609373,31.6873424,31.6275573,31.6887815,31.753729,31.6678257,31.6374791,31.6053505,31.6576442,31.5774293,31.6274859,31.5716799,31.646519,31.7000465,31.7361186],"legendgroup":"c2","lon":[34.6115749,34.6115031,34.6318163,34.5589997,34.634187,34.5771198,34.5221474,34.6364148,34.6024158,34.643127,34.7639978,34.6268196,34.6104564,34.5430183,34.6237776,34.6575334,34.6670889,34.5395488,34.5960329,34.610653,34.6359688],"marker":{"color":"#365CE9","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05d1\u05ea \u05d4\u05d3\u05e8","showlegend":false,"text":["\u05db\u05e4\u05e8 \u05e1\u05d9\u05dc\u05d1\u05e8","\u05d2\u05d1\u05e8\u05e2\u05dd","\u05e0\u05d9\u05e6\u05df","\u05d9\u05d3 \u05de\u05e8\u05d3\u05db\u05d9","\u05e0\u05d9\u05e6\u05e0\u05d9\u05dd","\u05de\u05d1\u05e7\u05d9\u05e2\u05d9\u05dd","\u05d6\u05d9\u05e7\u05d9\u05dd","\u05e0\u05d9\u05e8 \u05d9\u05e9\u05e8\u05d0\u05dc","\u05d2\u05d9\u05d0\u05d4","\u05d4\u05d5\u05d3\u05d9\u05d9\u05d4","\u05ea\u05dc\u05de\u05d9 \u05d9\u05d7\u05d9\u05d0\u05dc","\u05d1\u05e8\u05db\u05d9\u05d4","\u05d1\u05d9\u05ea \u05e9\u05e7\u05de\u05d4","\u05db\u05e8\u05de\u05d9\u05d4","\u05de\u05e9\u05e2\u05df","\u05d7\u05dc\u05e5","\u05db\u05d5\u05db\u05d1 \u05de\u05d9\u05db\u05d0\u05dc","\u05e0\u05ea\u05d9\u05d1 \u05d4\u05e2\u05e9\u05e8\u05d4","\u05d1\u05ea \u05d4\u05d3\u05e8","\u05d1\u05d0\u05e8 \u05d2\u05e0\u05d9\u05dd","\u05e0\u05d9\u05e6\u05df \u05d1'"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d0\u05de\"\u05df - \u05d0\u05d9\u05d6\u05d5\u05e8 \u05de\u05e2\u05e8\u05d1 \u05d4\u05e0\u05d2\u05d1\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.4475021,31.4213546,31.4134052,31.3641285,31.2225371,31.24041,31.4505907,31.4475406,31.3259595,31.329171,31.3253422,31.3273849,31.3277011,31.3342804,31.3377917,31.4134736,31.4492727,31.3356266,31.4317698,31.3556259,31.4655951,31.3253413,31.3794212,31.4772702,31.4695439,31.4485403,31.4377026,31.4381567,31.3706542,31.379004,31.3718709],"legendgroup":"c4","lon":[34.6664352,34.5884252,34.743322,34.7186798,34.8807983,34.7150744,34.6780963,34.7622872,34.6825129,34.6516508,34.5885811,34.5602722,34.612047,34.6344922,34.6004634,34.8232634,34.6547505,34.9190091,34.8857795,34.7592233,34.6358264,34.6977854,34.8701057,34.6299737,34.64547,34.713287,34.6454808,34.6930068,34.6350858,34.6284545,34.6437068],"marker":{"color":"#388315","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05e0\u05ea\u05d9\u05d1\u05d5\u05ea","showlegend":false,"text":["\u05d0\u05e9\u05d1\u05d5\u05dc","\u05e0\u05ea\u05d9\u05d1\u05d5\u05ea","\u05e9\u05d5\u05d1\u05dc","\u05de\u05e9\u05de\u05e8 \u05d4\u05e0\u05d2\u05d1","\u05e0\u05d1\u05d8\u05d9\u05dd","\u05d7\u05e6\u05e8\u05d9\u05dd","\u05e7\u05dc\u05d7\u05d9\u05dd","\u05d1\u05d9\u05ea \u05e7\u05de\u05d4","\u05ea\u05e4\u05e8\u05d7","\u05d2\u05d9\u05dc\u05ea","\u05de\u05e1\u05dc\u05d5\u05dc","\u05e4\u05d8\u05d9\u05e9","\u05e4\u05d3\u05d5\u05d9\u05d9\u05dd","\u05d1\u05d8\u05d7\u05d4","\u05e8\u05e0\u05df","\u05d3\u05d1\u05d9\u05e8\u05d4","\u05de\u05d1\u05d5\u05e2\u05d9\u05dd","\u05db\u05e8\u05de\u05d9\u05dd","\u05e9\u05d5\u05de\u05e8\u05d9\u05d4","\u05d2\u05d1\u05e2\u05d5\u05ea \u05d1\u05e8","\u05e9\u05d1\u05d9 \u05d3\u05e8\u05d5\u05dd","\u05d0\u05e9\u05dc \u05d4\u05e0\u05e9\u05d9\u05d0","\u05dc\u05d4\u05d1","\u05e0\u05d9\u05e8 \u05de\u05e9\u05d4","\u05e0\u05d9\u05e8 \u05e2\u05e7\u05d9\u05d1\u05d0","\u05e9\u05d3\u05d4 \u05e6\u05d1\u05d9","\u05ea\u05dc\u05de\u05d9 \u05d1\u05d9\u05dc\"\u05d5","\u05e4\u05e2\u05de\u05d9 \u05ea\u05e9\"\u05d6","\u05d1\u05e8\u05d5\u05e9","\u05ea\u05d3\u05d4\u05e8","\u05ea\u05d0\u05e9\u05d5\u05e8"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d0\u05e9\u05db\u05d5\u05dc\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.3095982,31.24831,31.2111135,31.4241619,31.2378574,31.3041665,31.2036632,31.335199,31.3513501,31.2990681,31.3848038,31.2417561,31.3741608,31.246415,31.2377429,31.2300278,31.2284956,31.2277096,31.2360988,31.2121265,31.2066481,31.2228545,31.1887433,31.1997216,31.2365143,31.2318728,31.280566,31.194067,31.1950932,31.140986,31.1685255,31.1620776],"legendgroup":"c5","lon":[34.400815,34.4139745,34.4652467,34.4911156,34.3577888,34.521977,34.5338387,34.395,34.400966,34.4289248,34.4585901,34.4072666,34.3994488,34.4032541,34.4304539,34.4294776,34.4174077,34.2839544,34.4270729,34.3358477,34.3249357,34.3528747,34.3176058,34.3618049,34.3426422,34.3265102,34.4437627,34.3478622,34.3307877,34.3147298,34.3035802,34.3300605],"marker":{"color":"#C0570A","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05de\u05d2\u05df","showlegend":false,"text":["\u05e0\u05d9\u05e8 \u05e2\u05d5\u05d6","\u05e2\u05de\u05d9\u05e2\u05d5\u05d6","\u05d2\u05d1\u05d5\u05dc\u05d5\u05ea","\u05d1\u05d0\u05e8\u05d9","\u05e0\u05d9\u05e8 \u05d9\u05e6\u05d7\u05e7","\u05d0\u05d5\u05e8\u05d9\u05dd","\u05e6\u05d0\u05dc\u05d9\u05dd","\u05e0\u05d9\u05e8\u05d9\u05dd","\u05e2\u05d9\u05df \u05d4\u05e9\u05dc\u05d5\u05e9\u05d4","\u05de\u05d2\u05df","\u05e8\u05e2\u05d9\u05dd","\u05de\u05d1\u05d8\u05d7\u05d9\u05dd","\u05db\u05d9\u05e1\u05d5\u05e4\u05d9\u05dd","\u05d9\u05e9\u05e2","\u05d0\u05d5\u05d4\u05d3","\u05ea\u05dc\u05de\u05d9 \u05d0\u05dc\u05d9\u05d4\u05d5","\u05e9\u05d3\u05d4 \u05e0\u05d9\u05e6\u05df","\u05db\u05e8\u05dd \u05e9\u05dc\u05d5\u05dd","\u05e6\u05d5\u05d7\u05e8","\u05e9\u05d3\u05d9 \u05d0\u05d1\u05e8\u05d4\u05dd","\u05d9\u05ea\u05d3","\u05e4\u05e8\u05d9 \u05d2\u05df","\u05d9\u05d1\u05d5\u05dc","\u05ea\u05dc\u05de\u05d9 \u05d9\u05d5\u05e1\u05e3","\u05e1\u05d5\u05e4\u05d4","\u05d7\u05d5\u05dc\u05d9\u05ea","\u05e2\u05d9\u05df \u05d4\u05d1\u05e9\u05d5\u05e8","\u05d3\u05e7\u05dc","\u05d0\u05d1\u05e9\u05dc\u05d5\u05dd","\u05d1\u05e0\u05d9 \u05e0\u05e6\u05e8\u05d9\u05dd","\u05e9\u05dc\u05d5\u05de\u05d9\u05ea","\u05e0\u05d5\u05d5\u05d4"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05e9\u05e2\u05e8 \u05d4\u05e0\u05d2\u05d1\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.5575591,31.506606,31.5332929,31.5193144,31.4971107,31.5067391,31.5597901,31.5026787,31.5605003,31.4832232,31.4724074,31.4833351],"legendgroup":"c7","lon":[34.6000531,34.645993,34.6100744,34.5807617,34.7066969,34.5991766,34.6491564,34.5621232,34.5666313,34.6000858,34.4982114,34.5333225],"marker":{"color":"#A154B6","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05e1\u05e4\u05d9\u05e8","showlegend":false,"text":["\u05d0\u05d5\u05e8 \u05d4\u05e0\u05e8","\u05d3\u05d5\u05e8\u05d5\u05ea","\u05d0\u05d9\u05d1\u05d9\u05dd","\u05e0\u05d9\u05e8 \u05e2\u05dd","\u05e8\u05d5\u05d7\u05de\u05d4","\u05d2\u05d1\u05d9\u05dd","\u05d1\u05e8\u05d5\u05e8 \u05d7\u05d9\u05dc","\u05de\u05e4\u05dc\u05e1\u05d9\u05dd","\u05d0\u05e8\u05d6","\u05d9\u05db\u05d9\u05e0\u05d9","\u05e0\u05d7\u05dc \u05e2\u05d5\u05d6","\u05db\u05e4\u05e8 \u05e2\u05d6\u05d4"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05e9\u05d3\u05d5\u05ea \u05e0\u05d2\u05d1\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.4046369,31.4216668,31.4702282,31.4485605,31.4239086,31.4500142,31.4435485,31.3959804,32.4893868,31.3974042,31.4332368,31.4308052,31.4521295,31.3963714,31.3900104,31.4593766],"legendgroup":"c8","lon":[34.6041162,34.5253818,34.5321814,34.5775724,34.606739,34.5454341,34.6091452,34.6089348,35.5005074,34.5983178,34.5411813,34.5363846,34.5137154,34.5915141,34.5959269,34.6235081],"marker":{"color":"#017FA6","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05de\u05e2\u05d2\u05dc\u05d9\u05dd","showlegend":false,"text":["\u05e9\u05e8\u05e9\u05e8\u05ea","\u05e9\u05d5\u05e7\u05d3\u05d4","\u05e1\u05e2\u05d3","\u05ea\u05e7\u05d5\u05de\u05d4","\u05d1\u05d9\u05ea \u05d4\u05d2\u05d3\u05d9","\u05e9\u05d5\u05d1\u05d4","\u05d9\u05d5\u05e9\u05d9\u05d1\u05d9\u05d4","\u05e9\u05d9\u05d1\u05d5\u05dc\u05d9\u05dd","\u05d6\u05de\u05e8\u05ea","\u05de\u05e2\u05d2\u05dc\u05d9\u05dd","\u05ea\u05d5\u05e9\u05d9\u05d4","\u05db\u05e4\u05e8 \u05de\u05d9\u05de\u05d5\u05df","\u05e2\u05dc\u05d5\u05de\u05d9\u05dd","\u05d2\u05d1\u05e2\u05d5\u05dc\u05d9\u05dd","\u05de\u05dc\u05d9\u05dc\u05d5\u05ea","\u05d6\u05e8\u05d5\u05e2\u05d4"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d7\u05d1\u05e8\u05d4 \u05d1\u05d3\u05d5\u05d0\u05d9\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.2456487,31.2465374,31.324666,31.3933637,31.1595078,31.2008757,31.2972468,31.2878691,31.3435784,31.0262625,31.3008475,31.2779349,31.2832614,31.1861956],"legendgroup":"c9","lon":[34.8577683,35.0930574,34.8661185,34.7546784,35.0230464,34.8400872,34.9379061,35.0754443,34.7370406,34.7031024,35.0758677,34.8823153,34.9130197,34.9128014],"marker":{"color":"#27665F","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05d1\u05d0\u05e8 \u05e9\u05d1\u05e2","showlegend":false,"text":["\u05ea\u05dc \u05e9\u05d1\u05e2","\u05db\u05e1\u05d9\u05e4\u05d4","\u05dc\u05e7\u05d9\u05d4","\u05e8\u05d4\u05d8","\u05e2\u05e8\u05e2\u05e8\u05d4-\u05d1\u05e0\u05d2\u05d1","\u05e9\u05d2\u05d1-\u05e9\u05dc\u05d5\u05dd","\u05d7\u05d5\u05e8\u05d4","\u05de\u05db\u05d7\u05d5\u05dc","\u05ea\u05e8\u05d0\u05d1\u05d9\u05df \u05d0-\u05e6\u05d0\u05e0\u05e2","\u05d1\u05d9\u05e8 \u05d4\u05d3\u05d0\u05d2'","\u05d3\u05e8\u05d9\u05d2'\u05d0\u05ea","\u05d0\u05d5\u05dd \u05d1\u05d8\u05d9\u05df","\u05d0\u05dc \u05e1\u05d9\u05d9\u05d3","\u05d0\u05d1\u05d5 \u05ea\u05dc\u05d5\u05dc"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05e2\u05e6\u05d9\u05d5\u05df\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.7451343,31.8061374,31.8974914,32.0877639,32.1551468,32.0860161,31.659,31.7944097,31.3049236,31.698112,32.0417919],"legendgroup":"c10","lon":[35.2222845,35.2405019,35.0124852,34.8859985,34.8954652,34.808529,35.162,34.8181481,35.2742358,35.0988,34.7558953],"marker":{"color":"#2D6A4F","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05d0\u05e4\u05e8\u05ea","showlegend":false,"text":["\u05db\u05e4\u05e8 \u05e2\u05e6\u05d9\u05d5\u05df","\u05d1\u05e8 \u05db\u05d5\u05db\u05d1\u05d0","\u05de\u05d2\u05d3\u05dc \u05e2\u05d5\u05d6","\u05ea\u05e7\u05d5\u05e2","\u05d4\u05e8 \u05d2\u05d9\u05dc\u05d4","\u05d0\u05dc\u05e2\u05d6\u05e8","\u05d0\u05e4\u05e8\u05ea","\u05de\u05e2\u05dc\u05d4 \u05e2\u05de\u05d5\u05e1","\u05e0\u05d5\u05e7\u05d3\u05d9\u05dd","\u05d1\u05d9\u05ea\u05e8 \u05e2\u05d9\u05dc\u05d9\u05ea","\u05d1\u05ea \u05e2\u05d9\u05df"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05e9\u05d5\u05de\u05e8\u05d5\u05df\u003cextra\u003e\u003c\u002fextra\u003e","lat":[32.0543431,32.0442503,32.150275,32.2295846,31.7901047,32.188,32.2305463,32.188,32.0326405,32.3878625,31.2653242,32.030336,31.6669558,32.0071658,32.2150248,31.7391295,32.0896668,31.8966909,31.7704752,32.188],"legendgroup":"c11","lon":[34.7515393,34.8906095,34.8484521,35.0085279,35.2032791,35.096,35.3292144,35.096,34.7547014,34.914705,35.2202838,34.7631859,34.5927448,34.9507985,34.8621008,35.188809,34.8069314,34.9848191,35.207418,35.096],"marker":{"color":"#F4A261","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05e7\u05e8\u05e0\u05d9 \u05e9\u05d5\u05de\u05e8\u05d5\u05df","showlegend":false,"text":["\u05e7\u05d3\u05d5\u05de\u05d9\u05dd","\u05e1\u05dc\u05e2\u05d9\u05ea","\u05e8\u05d9\u05d7\u05df","\u05de\u05d1\u05d5\u05d0 \u05d3\u05d5\u05ea\u05df","\u05d0\u05e8\u05d9\u05d0\u05dc","\u05e9\u05d1\u05d9 \u05e9\u05d5\u05de\u05e8\u05d5\u05df","\u05d0\u05dc\u05d5\u05df \u05de\u05d5\u05e8\u05d4","\u05e7\u05e8\u05e0\u05d9 \u05e9\u05d5\u05de\u05e8\u05d5\u05df","\u05d7\u05d9\u05e0\u05e0\u05d9\u05ea","\u05d9\u05e7\u05d9\u05e8","\u05e9\u05e7\u05d3","\u05d1\u05e8\u05e7\u05df","\u05e2\u05de\u05e0\u05d5\u05d0\u05dc","\u05e2\u05e0\u05d1","\u05d7\u05e8\u05de\u05e9","\u05d9\u05e6\u05d4\u05e8","\u05d0\u05d9\u05ea\u05de\u05e8","\u05e0\u05d5\u05e4\u05d9\u05dd","\u05e6\u05d5\u05e4\u05d9\u05dd","\u05e9\u05e2\u05e8 \u05e9\u05d5\u05de\u05e8\u05d5\u05df"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d1\u05e0\u05d9\u05de\u05d9\u05df\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.7781705,32.6896127,32.118139,32.1146842,31.7741785,31.777,31.7832623,31.9424747,31.7665204,33.0046638,31.7478646,31.855823,32.2019659,31.6552574,32.4446424,32.0823307,31.876,31.9065952,32.0513715,32.9957458,31.8782551,31.9335111,31.9359075],"legendgroup":"c12","lon":[34.6396488,35.4222377,34.8417096,34.8135017,35.2382315,35.293,35.2119071,34.8755207,35.2078341,35.6278005,34.9959199,35.003641,34.8809999,34.5784492,34.9266889,34.8113141,35.241,34.809064,34.7891525,35.2754968,35.2366365,34.8961049,34.8565022],"marker":{"color":"#264653","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05db\u05d5\u05db\u05d1 \u05d9\u05e2\u05e7\u05d1","showlegend":false,"text":["\u05db\u05d5\u05db\u05d1 \u05d4\u05e9\u05d7\u05e8","\u05e8\u05d9\u05de\u05d5\u05e0\u05d9\u05dd","\u05d1\u05d9\u05ea \u05d0\u05dc","\u05d1\u05d9\u05ea \u05d7\u05d5\u05e8\u05d5\u05df","\u05e2\u05e4\u05e8\u05d4","\u05db\u05e4\u05e8 \u05d0\u05d3\u05d5\u05de\u05d9\u05dd","\u05e9\u05d9\u05dc\u05d4","\u05d1\u05d9\u05ea \u05d0\u05e8\u05d9\u05d4","\u05e0\u05d9\u05dc\"\u05d9","\u05e2\u05d8\u05e8\u05ea","\u05e4\u05e1\u05d2\u05d5\u05ea","\u05de\u05d1\u05d5\u05d0 \u05d7\u05d5\u05e8\u05d5\u05df","\u05d3\u05d5\u05dc\u05d1","\u05e2\u05dc\u05d9","\u05e0\u05d7\u05dc\u05d9\u05d0\u05dc","\u05d7\u05e9\u05de\u05d5\u05e0\u05d0\u05d9\u05dd","\u05db\u05d5\u05db\u05d1 \u05d9\u05e2\u05e7\u05d1","\u05e0\u05e2\u05dc\u05d4","\u05d8\u05dc\u05de\u05d5\u05df","\u05db\u05e4\u05e8 \u05d4\u05d0\u05d5\u05e8\u05e0\u05d9\u05dd","\u05ea\u05dc \u05e6\u05d9\u05d5\u05df","\u05d2\u05e0\u05d9 \u05de\u05d5\u05d3\u05d9\u05e2\u05d9\u05df","\u05e2\u05de\u05d9\u05d7\u05d9"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d9\u05d4\u05d5\u05d3\u05d4\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.3562772,31.7413385,31.533,32.7866144,32.0558127,32.1843823,32.8066037,31.500571,32.9170678,31.7622976,31.2441068,32.2916738,31.6587572,31.7646236,31.7649992,31.5458575],"legendgroup":"c13","lon":[35.0692807,35.213572,35.114,34.9803096,34.7663838,34.8969006,34.9810992,34.942379,35.3018632,35.2219756,34.7730819,34.8469084,34.9330776,35.2284882,35.2277654,34.7490043],"marker":{"color":"#6A4C93","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05e7\u05e8\u05d9\u05ea \u05d0\u05e8\u05d1\u05e2","showlegend":false,"text":["\u05e9\u05e0\u05d9","\u05d7\u05d1\u05e8\u05d5\u05df","\u05e7\u05e8\u05d9\u05ea \u05d0\u05e8\u05d1\u05e2","\u05db\u05e8\u05de\u05dc","\u05de\u05e2\u05d5\u05df","\u05ea\u05dc\u05dd","\u05d0\u05e9\u05db\u05d5\u05dc\u05d5\u05ea","\u05e0\u05d2\u05d5\u05d4\u05d5\u05ea","\u05d8\u05e0\u05d0","\u05e2\u05ea\u05e0\u05d9\u05d0\u05dc","\u05e1\u05d5\u05e1\u05d9\u05d4","\u05d0\u05d3\u05d5\u05e8\u05d4","\u05e9\u05de\u05e2\u05d4","\u05e2\u05e9\u05d4\u05d0\u05dc","\u05d0\u05d1\u05d9\u05d2\u05d9\u05dc","\u05d0\u05d3\u05d5\u05e8\u05d9\u05dd"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d2\u05dc\u05d9\u05dc \u05de\u05d6\u05e8\u05d7\u05d9\u003cextra\u003e\u003c\u002fextra\u003e","lat":[32.968215,33.0573811,33.0180702,33.2692138,33.2417843,33.0215976,33.0511117,33.2303715,33.2400913,32.9886405,33.1787718,33.2083012,33.2272088,33.1869061,33.1946879,33.195939,33.2211258,33.1723656,33.163887,32.9775883,33.1022971,33.2477885,33.1406178,32.9262991,33.160576,33.239854,33.0166712,32.9748875,33.1286135,32.9327346,33.0482032,32.9402935,33.026907,33.0992486,32.9333327,32.9574173,32.9886409,33.0777838,33.0388862,33.0590837,33.0521283,32.9480271,33.0055656,33.2148047,32.9433182,33.1238763,33.0458869,32.9663198,32.9067724,32.9374962,33.0524574,33.0886777,33.2410034,32.9970032,32.8913179,32.8984224,32.9979671,33.0255139,32.8684279,32.8749932,31.6649271,32.9116915,32.9043478,32.9293327,33.005079,32.9161093,31.4155466,32.9791697,33.0813243,33.2121315,33.20076,33.1796457,32.7625813,32.9888823,32.980733,32.9384707,32.8899257,33.1164821,33.1943741,32.8246384,32.9568708,33.0852392,33.0441337,32.7967624,32.8191803,33.0297367,32.8700272,32.9920262,33.1321192,33.2684288,33.2312137,32.7363463,32.7788419,33.2619578,32.832269,33.2360284,33.0962822,32.7867059,32.8440285,31.81561,32.9646301],"legendgroup":"c14","lon":[35.5438245,35.6030157,35.6189207,35.5723384,35.5749608,35.5759521,35.6091616,35.6392634,35.6530878,35.570735,35.620776,35.6069281,35.6463364,35.6245075,35.657851,35.5446083,35.6230745,35.6101218,35.6591721,35.5006493,35.5531168,35.5486672,35.646246,35.5412309,35.5965774,35.608864,35.4891906,35.6038283,35.5519473,35.3535015,35.4872846,35.4010052,35.39499,35.5116985,35.4333299,35.4579027,35.440278,35.455753,35.468049,35.433945,35.4988072,35.547389,35.6002731,35.5444859,35.4354282,35.6462866,35.5641252,35.5944243,35.394977,35.4499969,35.4074874,35.4729375,35.6781947,35.4481169,35.5107113,35.4737461,35.5242497,35.4159119,35.4238096,35.4527711,34.5639058,35.5645174,35.5705088,35.6085627,35.4475065,35.4241459,34.576276,35.543327,35.5175202,35.5715923,35.7779892,35.7721224,35.6628467,35.6818339,35.8085857,35.794963,35.684851,35.7165658,35.7483145,35.7667337,35.7397621,35.7594308,35.83924,35.681303,35.716008,35.6970294,35.6982707,35.6877004,35.7773161,35.769371,35.7574829,35.6556132,35.7013296,35.7407856,35.7831891,35.731055,35.7961971,35.6929699,35.8073845,35.1954938,35.502451],"marker":{"color":"#8AC926","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05e7\u05e8\u05d9\u05ea \u05e9\u05de\u05d5\u05e0\u05d4","showlegend":false,"text":["\u05e8\u05d0\u05e9 \u05e4\u05d9\u05e0\u05d4","\u05d9\u05e1\u05d5\u05d3 \u05d4\u05de\u05e2\u05dc\u05d4","\u05d2\u05d3\u05d5\u05ea","\u05de\u05d8\u05d5\u05dc\u05d4","\u05db\u05e4\u05e8 \u05d2\u05dc\u05e2\u05d3\u05d9","\u05d0\u05d9\u05d9\u05dc\u05ea \u05d4\u05e9\u05d7\u05e8","\u05d7\u05d5\u05dc\u05ea\u05d4","\u05d3\u05e4\u05e0\u05d4","\u05d3\u05df","\u05de\u05d7\u05e0\u05d9\u05d9\u05dd","\u05e2\u05de\u05d9\u05e8","\u05d1\u05d9\u05ea \u05d4\u05dc\u05dc","\u05e9\u05d0\u05e8 \u05d9\u05e9\u05d5\u05d1","\u05e9\u05d3\u05d4 \u05e0\u05d7\u05de\u05d9\u05d4","\u05db\u05e4\u05e8 \u05e1\u05d0\u05dc\u05d3","\u05de\u05e0\u05e8\u05d4","\u05d4\u05d2\u05d5\u05e9\u05e8\u05d9\u05dd","\u05db\u05e4\u05e8 \u05d1\u05dc\u05d5\u05dd","\u05e9\u05de\u05d9\u05e8","\u05d1\u05d9\u05e8\u05d9\u05d4","\u05e8\u05de\u05d5\u05ea \u05e0\u05e4\u05ea\u05dc\u05d9","\u05de\u05e9\u05d2\u05d1 \u05e2\u05dd","\u05dc\u05d4\u05d1\u05d5\u05ea \u05d4\u05d1\u05e9\u05df","\u05e2\u05de\u05d9\u05e2\u05d3","\u05e0\u05d0\u05d5\u05ea \u05de\u05e8\u05d3\u05db\u05d9","\u05de\u05e2\u05d9\u05df \u05d1\u05e8\u05d5\u05da","\u05d3\u05dc\u05ea\u05d5\u05df","\u05db\u05e4\u05e8 \u05d4\u05e0\u05e9\u05d9\u05d0","\u05d9\u05e4\u05ea\u05d7","\u05e9\u05d6\u05d5\u05e8","\u05e8\u05d9\u05d7\u05d0\u05e0\u05d9\u05d4","\u05e2\u05d9\u05df \u05d0\u05dc-\u05d0\u05e1\u05d3","\u05e1\u05d0\u05e1\u05d0","\u05de\u05dc\u05db\u05d9\u05d4","\u05e4\u05e8\u05d5\u05d3","\u05db\u05e4\u05e8 \u05e9\u05de\u05d0\u05d9","\u05de\u05d9\u05e8\u05d5\u05df","\u05d9\u05e8\u05d0\u05d5\u05df","\u05db\u05e8\u05dd \u05d1\u05df \u05d6\u05de\u05e8\u05d4","\u05d1\u05e8\u05e2\u05dd","\u05e2\u05dc\u05de\u05d4","\u05d0\u05dc\u05d9\u05e4\u05dc\u05d8","\u05de\u05e9\u05de\u05e8 \u05d4\u05d9\u05e8\u05d3\u05df","\u05de\u05e8\u05d2\u05dc\u05d9\u05d5\u05ea","\u05e9\u05e4\u05e8","\u05d2\u05d5\u05e0\u05df","\u05e9\u05d3\u05d4 \u05d0\u05dc\u05d9\u05e2\u05d6\u05e8","\u05d8\u05d5\u05d1\u05d0-\u05d6\u05e0\u05d2\u05e8\u05d9\u05d4","\u05d7\u05d6\u05d5\u05df","\u05d0\u05de\u05d9\u05e8\u05d9\u05dd","\u05d3\u05d5\u05d1\"\u05d1","\u05d0\u05d1\u05d9\u05d1\u05d9\u05dd","\u05e9\u05e0\u05d9\u05e8","\u05d1\u05e8 \u05d9\u05d5\u05d7\u05d0\u05d9","\u05db\u05d7\u05dc","\u05e7\u05d3\u05e8\u05d9\u05dd","\u05e2\u05de\u05d5\u05e7\u05d4","\u05e6\u05d1\u05e2\u05d5\u05df","\u05d8\u05e4\u05d7\u05d5\u05ea","\u05db\u05dc\u05e0\u05d9\u05ea","\u05dc\u05d1\u05e0\u05d9\u05dd","\u05db\u05d5\u05e8\u05d6\u05d9\u05dd","\u05d0\u05de\u05e0\u05d5\u05df","\u05db\u05e8\u05db\u05d5\u05dd","\u05d0\u05d5\u05e8 \u05d4\u05d2\u05e0\u05d5\u05d6","\u05db\u05e4\u05e8 \u05d7\u05e0\u05e0\u05d9\u05d4","\u05d9\u05d5\u05d1\u05dc","\u05d7\u05e6\u05d5\u05e8 \u05d4\u05d2\u05dc\u05d9\u05dc\u05d9\u05ea","\u05d3\u05d9\u05e9\u05d5\u05df","\u05e7\u05e8\u05d9\u05ea \u05e9\u05de\u05d5\u05e0\u05d4","\u05d1\u05d5\u05e7\u05e2\u05d0\u05ea\u05d0","\u05d0\u05dc-\u05e8\u05d5\u05dd","\u05db\u05e4\u05e8 \u05d7\u05e8\u05d5\u05d1","\u05d7\u05e1\u05e4\u05d9\u05df","\u05e7\u05e9\u05ea","\u05d9\u05d5\u05e0\u05ea\u05df","\u05de\u05e2\u05dc\u05d4 \u05d2\u05de\u05dc\u05d0","\u05e9\u05e2\u05dc","\u05d0\u05d5\u05d3\u05dd","\u05d0\u05d1\u05e0\u05d9 \u05d0\u05d9\u05ea\u05df","\u05d0\u05e0\u05d9\u05e2\u05dd","\u05d0\u05d5\u05e8\u05d8\u05dc","\u05d0\u05dc\u05d5\u05e0\u05d9 \u05d4\u05d1\u05e9\u05df","\u05d2\u05d1\u05e2\u05ea \u05d9\u05d5\u05d0\u05d1","\u05d2\u05e9\u05d5\u05e8","\u05e7\u05d3\u05de\u05ea \u05e6\u05d1\u05d9","\u05db\u05e0\u05e3","\u05e7\u05e6\u05e8\u05d9\u05df","\u05de\u05e8\u05d5\u05dd \u05d2\u05d5\u05dc\u05df","\u05de\u05d2'\u05d3\u05dc \u05e9\u05de\u05e1","\u05de\u05e1\u05e2\u05d3\u05d4","\u05de\u05d1\u05d5\u05d0 \u05d7\u05de\u05d4","\u05d0\u05e4\u05d9\u05e7","\u05e0\u05d5\u05d5\u05d4 \u05d0\u05d8\u05d9\"\u05d1","\u05e0\u05d5\u05d1","\u05e2\u05d9\u05df \u05e7\u05e0\u05d9\u05d9\u05d0","\u05e2\u05d9\u05df \u05d6\u05d9\u05d5\u05d5\u05df","\u05e0\u05d0\u05d5\u05ea \u05d2\u05d5\u05dc\u05df","\u05e8\u05de\u05ea \u05de\u05d2\u05e9\u05d9\u05de\u05d9\u05dd","\u05e8\u05de\u05d5\u05ea","\u05e6\u05e4\u05ea"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e%{text}\u003c\u002fb\u003e\u003cbr\u003e\u05de\u05e8\u05db\u05d6: \u05d2\u05dc\u05d9\u05dc \u05de\u05e2\u05e8\u05d1\u05d9\u003cextra\u003e\u003c\u002fextra\u003e","lat":[33.0874108,32.980597,32.9036151,33.0633456,32.8910595,32.8401655,33.0629442,32.9926009,32.9779642,32.9967146,32.9504776,33.0293646,33.0057124,32.958648,32.9644737,33.01737,32.9548871,32.9533067,32.9833034,33.0280627,33.0484375,32.9772377,32.9505232,33.0167071,32.9704922,33.0394679,32.9002755,33.0214987,33.085461,33.0710991,32.0372187,33.0341637,33.0818094,32.9943175,32.9975754,33.0595032,32.9792441,33.0042191,33.0563927,33.0059947,32.908312,32.9928246,33.0674207,33.0760504,33.0095478,33.0479451,33.084763,33.0145083,33.0795856,33.0736105,32.9656707,33.0649415,32.9592382,32.9855303,33.0415441,33.0383637,32.9672482,32.8098037,33.0386467,33.0886072,32.9717328,32.9972507,32.9295345,32.988357,33.0275858,32.9753916,32.9281731,33.0148724],"legendgroup":"c15","lon":[35.1733471,35.0832938,35.0961117,35.2197473,35.1001125,35.1278912,35.1570974,35.1002025,35.0996706,35.2204512,35.0965233,35.1093238,35.2137501,35.1716603,35.3781433,35.3469551,35.2087895,35.165698,35.098342,35.25833,35.3100248,35.3339889,35.0817793,35.2597388,35.1461366,35.1109814,35.166082,35.1485013,35.114013,35.1351406,34.8960147,35.3241745,35.2841818,35.1479211,35.2979856,35.1130278,35.1642671,35.1241783,35.2369919,35.3141186,35.1723837,35.1355166,35.1858477,35.1485842,35.2292923,35.1794373,35.3143141,35.2848195,35.2102543,35.2941382,35.1211467,35.3233116,35.2620596,35.2004778,35.3598303,35.1946918,35.249074,35.0700465,35.2871399,35.2299769,35.1564958,35.2725342,35.1467283,35.319937,35.1834948,35.2770876,35.0756378,35.1016842],"marker":{"color":"#FB8500","opacity":0.35,"size":7},"mode":"markers","name":"\u05db\u05d9\u05e1\u05d5\u05d9: \u05db\u05d1\u05e8\u05d9","showlegend":false,"text":["\u05d7\u05e0\u05d9\u05ea\u05d4","\u05e9\u05d1\u05d9 \u05e6\u05d9\u05d5\u05df","\u05e2\u05d9\u05df \u05d4\u05de\u05e4\u05e8\u05e5","\u05d0\u05d9\u05dc\u05d5\u05df","\u05db\u05e4\u05e8 \u05de\u05e1\u05e8\u05d9\u05e7","\u05d0\u05e4\u05e7","\u05de\u05e6\u05d5\u05d1\u05d4","\u05e2\u05d1\u05e8\u05d5\u05df","\u05e8\u05d2\u05d1\u05d4","\u05d9\u05d7\u05d9\u05e2\u05dd","\u05e9\u05de\u05e8\u05ea","\u05e1\u05e2\u05e8","\u05d2\u05e2\u05ea\u05d5\u05df","\u05d0\u05d1\u05d5 \u05e1\u05e0\u05d0\u05df","\u05d1\u05d9\u05ea \u05d2'\u05df","\u05d7\u05d5\u05e8\u05e4\u05d9\u05e9","\u05d9\u05e8\u05db\u05d0","\u05db\u05e4\u05e8 \u05d9\u05d0\u05e1\u05d9\u05e3","\u05de\u05d6\u05e8\u05e2\u05d4","\u05de\u05e2\u05d9\u05dc\u05d9\u05d0","\u05e4\u05e1\u05d5\u05d8\u05d4","\u05e4\u05e7\u05d9\u05e2\u05d9\u05df (\u05d1\u05d5\u05e7\u05d9\u05d9\u05e2\u05d4)","\u05d1\u05d5\u05e1\u05ea\u05df \u05d4\u05d2\u05dc\u05d9\u05dc","\u05de\u05e2\u05d5\u05e0\u05d4","\u05d1\u05d9\u05ea \u05d4\u05e2\u05de\u05e7","\u05d2\u05e9\u05e8 \u05d4\u05d6\u05d9\u05d5","\u05d9\u05e1\u05e2\u05d5\u05e8","\u05db\u05d1\u05e8\u05d9","\u05db\u05e4\u05e8 \u05e8\u05d0\u05e9 \u05d4\u05e0\u05e7\u05e8\u05d4","\u05d1\u05e6\u05ea","\u05dc\u05d5\u05d7\u05de\u05d9 \u05d4\u05d2\u05d9\u05d8\u05d0\u05d5\u05ea","\u05d0\u05dc\u05e7\u05d5\u05e9","\u05e9\u05d5\u05de\u05e8\u05d4","\u05e9\u05d9\u05d9\u05d7' \u05d3\u05e0\u05d5\u05df","\u05d7\u05d5\u05e1\u05df","\u05dc\u05d9\u05de\u05df","\u05e2\u05de\u05e7\u05d4","\u05d1\u05df \u05e2\u05de\u05d9","\u05d2\u05d5\u05e8\u05df","\u05e6\u05d5\u05e8\u05d9\u05d0\u05dc","\u05d0\u05d7\u05d9\u05d4\u05d5\u05d3","\u05e0\u05ea\u05d9\u05d1 \u05d4\u05e9\u05d9\u05d9\u05e8\u05d4","\u05d9\u05e2\u05e8\u05d4","\u05e9\u05dc\u05d5\u05de\u05d9","\u05e2\u05d9\u05df \u05d9\u05e2\u05e7\u05d1","\u05e2\u05d1\u05d3\u05d5\u05df","\u05e9\u05ea\u05d5\u05dc\u05d4","\u05de\u05e2\u05dc\u05d5\u05ea-\u05ea\u05e8\u05e9\u05d9\u05d7\u05d0","\u05d0\u05d3\u05de\u05d9\u05ea","\u05d0\u05d1\u05df \u05de\u05e0\u05d7\u05dd","\u05e0\u05e1 \u05e2\u05de\u05d9\u05dd","\u05e0\u05d8\u05d5\u05e2\u05d4","\u05dc\u05e4\u05d9\u05d3\u05d5\u05ea","\u05db\u05dc\u05d9\u05dc","\u05de\u05ea\u05ea","\u05de\u05e0\u05d5\u05ea","\u05d2\u05d9\u05ea\u05d4","\u05d4\u05d9\u05dc\u05d4","\u05d0\u05d1\u05d9\u05e8\u05d9\u05dd","\u05e2\u05e8\u05d0\u05de\u05e9\u05d4","\u05d0\u05e9\u05e8\u05ea","\u05db\u05e4\u05e8 \u05d5\u05e8\u05d3\u05d9\u05dd","\u05d2'\u05d3\u05d9\u05d9\u05d3\u05d4-\u05de\u05db\u05e8","\u05db\u05e1\u05e8\u05d0-\u05e1\u05de\u05d9\u05e2","\u05e0\u05d5\u05d5\u05d4 \u05d6\u05d9\u05d5","\u05de\u05d2\u05d3\u05dc \u05ea\u05e4\u05df","\u05e2\u05db\u05d5","\u05e0\u05d4\u05e8\u05d9\u05d4"],"type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d0\u05e9\u05e7\u05dc\u05d5\u05df\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e8\u05d7' \u05e6\u05d4\"\u05dc 99, \u05d1\u05e0\u05d9\u05d9\u05df \u05d0\u05d1\u05d9\u05d0\u05dc, \u05d0\u05e9\u05e7\u05dc\u05d5\u05df\u003cbr\u003e&#128222; *2452\u003cbr\u003e&#9993; hosen.ashkelon@itc-office.org.il\u003cbr\u003e\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.6653191],"legendgroup":"c1","lon":[34.565044],"marker":{"color":"#1D8277","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d0\u05e9\u05e7\u05dc\u05d5\u05df","showlegend":false,"text":["\u05d0\u05e9\u05e7\u05dc\u05d5\u05df"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d7\u05d5\u05e3 \u05d0\u05e9\u05e7\u05dc\u05d5\u05df\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05d1\u05ea \u05d4\u05d3\u05e8\u003cbr\u003e&#128222; 08-6775598 \u002f 08-6576728\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 21 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.646519],"legendgroup":"c2","lon":[34.5960329],"marker":{"color":"#365CE9","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d7\u05d5\u05e3 \u05d0\u05e9\u05e7\u05dc\u05d5\u05df","showlegend":false,"text":["\u05d1\u05ea \u05d4\u05d3\u05e8"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d0\u05d5\u05e4\u05e7\u05d9\u05dd\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e8\u05d7' \u05e7\u05d1\u05d5\u05e5 \u05d2\u05dc\u05d5\u05d9\u05d5\u05ea 57, \u05d0\u05d5\u05e4\u05e7\u05d9\u05dd\u003cbr\u003e&#128222; 08-9928438 \u002f 054-8220057\u003cbr\u003e&#9993; Hosenofakim@gmail.com\u003cbr\u003e\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.3125831],"legendgroup":"c3","lon":[34.6208537],"marker":{"color":"#A03C7A","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d0\u05d5\u05e4\u05e7\u05d9\u05dd","showlegend":false,"text":["\u05d0\u05d5\u05e4\u05e7\u05d9\u05dd"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d0\u05de\"\u05df - \u05d0\u05d9\u05d6\u05d5\u05e8 \u05de\u05e2\u05e8\u05d1 \u05d4\u05e0\u05d2\u05d1\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05d7\u05e8\"\u05e9 76, \u05e0\u05ea\u05d9\u05d1\u05d5\u05ea\u003cbr\u003e&#128222; 055-3063863\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 31 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.4213546],"legendgroup":"c4","lon":[34.5884252],"marker":{"color":"#388315","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d0\u05de\"\u05df - \u05d0\u05d9\u05d6\u05d5\u05e8 \u05de\u05e2\u05e8\u05d1 \u05d4\u05e0\u05d2\u05d1","showlegend":false,"text":["\u05e0\u05ea\u05d9\u05d1\u05d5\u05ea"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d0\u05e9\u05db\u05d5\u05dc\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05de\u05d2\u05df\u003cbr\u003e&#128222; 08-9965264 \u002f 054-4819859\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 32 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.2990681],"legendgroup":"c5","lon":[34.4289248],"marker":{"color":"#C0570A","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d0\u05e9\u05db\u05d5\u05dc","showlegend":false,"text":["\u05de\u05d2\u05df"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05e9\u05d3\u05e8\u05d5\u05ea\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e8\u05d7' \u05d4\u05e8\u05e6\u05dc 68, \u05e9\u05d3\u05e8\u05d5\u05ea\u003cbr\u003e&#128222; 08-6611150 \u002f 08-6611140\u003cbr\u003e&#9993; hosen@gvanim.org.il\u003cbr\u003e\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.5312634],"legendgroup":"c6","lon":[34.5942807],"marker":{"color":"#C92D66","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05e9\u05d3\u05e8\u05d5\u05ea","showlegend":false,"text":["\u05e9\u05d3\u05e8\u05d5\u05ea"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05e9\u05e2\u05e8 \u05d4\u05e0\u05d2\u05d1\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e1\u05e4\u05d9\u05e8\u003cbr\u003e&#128222; 077-9802755 \u002f 052-6122141\u003cbr\u003e&#9993; hosen@sng.org.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 12 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[30.6140945],"legendgroup":"c7","lon":[35.1846411],"marker":{"color":"#A154B6","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05e9\u05e2\u05e8 \u05d4\u05e0\u05d2\u05d1","showlegend":false,"text":["\u05e1\u05e4\u05d9\u05e8"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05e9\u05d3\u05d5\u05ea \u05e0\u05d2\u05d1\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05de\u05d5\u05e2\u05e6\u05d4 \u05d0\u05d6\u05d5\u05e8\u05d9\u05ea \u05e9\u05d3\u05d5\u05ea \u05e0\u05d2\u05d1, \u05de\u05e2\u05d2\u05dc\u05d9\u05dd\u003cbr\u003e&#128222; 08-9941091 \u002f 076-5322041\u003cbr\u003e&#9993; hosen2@sn.matnasim.co.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 16 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.3974042],"legendgroup":"c8","lon":[34.5983178],"marker":{"color":"#017FA6","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05e9\u05d3\u05d5\u05ea \u05e0\u05d2\u05d1","showlegend":false,"text":["\u05de\u05e2\u05d2\u05dc\u05d9\u05dd"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d7\u05d1\u05e8\u05d4 \u05d1\u05d3\u05d5\u05d0\u05d9\u05ea\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e8\u05d7' \u05e9\u05d6\"\u05e8 \u05d6\u05dc\u05de\u05df 35, \u05d1\u05d9\u05ea \u05e0\u05d5\u05e2\u05dd, \u05d1\u05d0\u05e8 \u05e9\u05d1\u05e2\u003cbr\u003e&#128222; 072-2212788\u003cbr\u003e&#9993; nhb@itc-office.org.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 14 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.2457442],"legendgroup":"c9","lon":[34.7925181],"marker":{"color":"#27665F","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d7\u05d1\u05e8\u05d4 \u05d1\u05d3\u05d5\u05d0\u05d9\u05ea","showlegend":false,"text":["\u05d1\u05d0\u05e8 \u05e9\u05d1\u05e2"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05e2\u05e6\u05d9\u05d5\u05df\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e8\u05d7' \u05d1\u05d5\u05e2\u05d6 1, \u05d0\u05e4\u05e8\u05ea\u003cbr\u003e&#128222; 058-3989550\u003cbr\u003e&#9993; mhetzion1@itc-office.org.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 11 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.659],"legendgroup":"c10","lon":[35.162],"marker":{"color":"#2D6A4F","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05e2\u05e6\u05d9\u05d5\u05df","showlegend":false,"text":["\u05d0\u05e4\u05e8\u05ea"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05e9\u05d5\u05de\u05e8\u05d5\u05df\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e7\u05e8\u05e0\u05d9 \u05e9\u05d5\u05de\u05e8\u05d5\u05df\u003cbr\u003e&#128222; 055-2779285\u003cbr\u003e&#9993; mmhsh@itc-office.org.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 20 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[32.188],"legendgroup":"c11","lon":[35.096],"marker":{"color":"#F4A261","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05e9\u05d5\u05de\u05e8\u05d5\u05df","showlegend":false,"text":["\u05e7\u05e8\u05e0\u05d9 \u05e9\u05d5\u05de\u05e8\u05d5\u05df"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d1\u05e0\u05d9\u05de\u05d9\u05df\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05d0\u05d6\u05d5\u05e8 \u05ea\u05e2\u05e9\u05d9\u05d4 \u05e9\u05e2\u05e8 \u05d1\u05e0\u05d9\u05de\u05d9\u05df, \u05e8\u05d7\u05d5\u05d1 \u05d4\u05d0\u05d5\u05de\u05df, \u05db\u05d5\u05db\u05d1 \u05d9\u05e2\u05e7\u05d1\u003cbr\u003e&#128222; 02-5848600\u003cbr\u003e&#9993; hosen@binyamin.org.il\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 23 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.876],"legendgroup":"c12","lon":[35.241],"marker":{"color":"#264653","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d1\u05e0\u05d9\u05de\u05d9\u05df","showlegend":false,"text":["\u05db\u05d5\u05db\u05d1 \u05d9\u05e2\u05e7\u05d1"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d9\u05d4\u05d5\u05d3\u05d4\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05e7\u05e8\u05d9\u05ea \u05d0\u05e8\u05d1\u05e2\u003cbr\u003e&#128222; 02-9969560 \u002f 055-9534177\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 16 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[31.533],"legendgroup":"c13","lon":[35.114],"marker":{"color":"#6A4C93","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d9\u05d4\u05d5\u05d3\u05d4","showlegend":false,"text":["\u05e7\u05e8\u05d9\u05ea \u05d0\u05e8\u05d1\u05e2"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d2\u05dc\u05d9\u05dc \u05de\u05d6\u05e8\u05d7\u05d9\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05de\u05e8\u05db\u05d6 \u05d4\u05e2\u05e1\u05e7\u05d9\u05dd \u05e6\u05d5\u05de\u05ea \u05db\u05d5\u05d7, \u05d0\u05e9\u05db\u05d5\u05dc \u05d2\u05dc\u05d9\u05dc \u05de\u05d6\u05e8\u05d7\u05d9, \u05e7\u05e8\u05d9\u05ea \u05e9\u05de\u05d5\u05e0\u05d4\u003cbr\u003e&#128222; 04-7702647\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 101 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[33.2121315],"legendgroup":"c14","lon":[35.5715923],"marker":{"color":"#8AC926","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d2\u05dc\u05d9\u05dc \u05de\u05d6\u05e8\u05d7\u05d9","showlegend":false,"text":["\u05e7\u05e8\u05d9\u05ea \u05e9\u05de\u05d5\u05e0\u05d4"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"},{"hovertemplate":"\u003cb\u003e\u05d2\u05dc\u05d9\u05dc \u05de\u05e2\u05e8\u05d1\u05d9\u003c\u002fb\u003e\u003cbr\u003e&#128205; \u05db\u05d1\u05e8\u05d9\u003cbr\u003e&#128222; 04-7702647\u003cbr\u003e&#127968; \u05de\u05db\u05e1\u05d4 68 \u05e2\u05e8\u05d9\u05dd \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea\u003cextra\u003e\u003c\u002fextra\u003e","lat":[33.0214987],"legendgroup":"c15","lon":[35.1485013],"marker":{"color":"#FB8500","opacity":0.95,"size":16},"mode":"markers+text","name":"\u05d2\u05dc\u05d9\u05dc \u05de\u05e2\u05e8\u05d1\u05d9","showlegend":false,"text":["\u05db\u05d1\u05e8\u05d9"],"textfont":{"color":"#1B2030","family":"Rubik, sans-serif","size":11},"textposition":"top center","type":"scattermap"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"}}},"map":{"center":{"lat":31.6,"lon":34.9},"style":"open-street-map","zoom":6.8},"margin":{"r":0,"t":0,"l":0,"b":0},"height":600,"paper_bgcolor":"white","plot_bgcolor":"white","showlegend":false},                        {"displaylogo": false, "modeBarButtonsToRemove": ["lasso2d", "select2d"], "responsive": true}                    )                };            </script>        </div>
+    <div class="legend-row">
+      <span class="legend-pill" style="color:#1D8277;border-color:#1D8277;background:white"><span class="legend-dot" style="background:#1D8277"></span>אשקלון</span><span class="legend-pill" style="color:#365CE9;border-color:#365CE9;background:white"><span class="legend-dot" style="background:#365CE9"></span>חוף אשקלון</span><span class="legend-pill" style="color:#A03C7A;border-color:#A03C7A;background:white"><span class="legend-dot" style="background:#A03C7A"></span>אופקים</span><span class="legend-pill" style="color:#388315;border-color:#388315;background:white"><span class="legend-dot" style="background:#388315"></span>אמ"ן - איזור מערב הנגב</span><span class="legend-pill" style="color:#C0570A;border-color:#C0570A;background:white"><span class="legend-dot" style="background:#C0570A"></span>אשכול</span><span class="legend-pill" style="color:#C92D66;border-color:#C92D66;background:white"><span class="legend-dot" style="background:#C92D66"></span>שדרות</span><span class="legend-pill" style="color:#A154B6;border-color:#A154B6;background:white"><span class="legend-dot" style="background:#A154B6"></span>שער הנגב</span><span class="legend-pill" style="color:#017FA6;border-color:#017FA6;background:white"><span class="legend-dot" style="background:#017FA6"></span>שדות נגב</span><span class="legend-pill" style="color:#27665F;border-color:#27665F;background:white"><span class="legend-dot" style="background:#27665F"></span>חברה בדואית</span><span class="legend-pill" style="color:#2D6A4F;border-color:#2D6A4F;background:white"><span class="legend-dot" style="background:#2D6A4F"></span>עציון</span><span class="legend-pill" style="color:#F4A261;border-color:#F4A261;background:white"><span class="legend-dot" style="background:#F4A261"></span>שומרון</span><span class="legend-pill" style="color:#264653;border-color:#264653;background:white"><span class="legend-dot" style="background:#264653"></span>בנימין</span><span class="legend-pill" style="color:#6A4C93;border-color:#6A4C93;background:white"><span class="legend-dot" style="background:#6A4C93"></span>יהודה</span><span class="legend-pill" style="color:#8AC926;border-color:#8AC926;background:white"><span class="legend-dot" style="background:#8AC926"></span>גליל מזרחי</span><span class="legend-pill" style="color:#FB8500;border-color:#FB8500;background:white"><span class="legend-dot" style="background:#FB8500"></span>גליל מערבי</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Cards ── -->
+<section class="cards-section">
+  <h2 class="section-title">פרטי המרכזים</h2>
+  <p class="section-sub">מידע יצירת קשר ואזורי שירות לכל מרכז חוסן</p>
+  <div class="cards-grid">
+    
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#1D8277"></div>
+      <div class="card-body">
+        <div class="card-name">אשקלון</div>
+        <div class="card-city"><span>&#127968;</span>אשקלון</div>
+        <div class="card-address"><span>&#128205;</span> רח' צה"ל 99, בניין אביאל, אשקלון</div>
+        <div class="card-row"><span>&#128222;</span> *2452</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:hosen.ashkelon@itc-office.org.il">hosen.ashkelon@itc-office.org.il</a></div>
+        
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#365CE9"></div>
+      <div class="card-body">
+        <div class="card-name">חוף אשקלון</div>
+        <div class="card-city"><span>&#127968;</span>בת הדר</div>
+        
+        <div class="card-row"><span>&#128222;</span> 08-6775598 / 08-6576728</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">כפר סילבר</span><span class="coverage-tag">גברעם</span><span class="coverage-tag">ניצן</span><span class="coverage-tag">יד מרדכי</span><span class="coverage-tag">ניצנים</span><span class="coverage-tag">מבקיעים</span><span class="coverage-tag">זיקים</span><span class="coverage-tag">ניר ישראל</span><span class="coverage-tag">גיאה</span><span class="coverage-tag">הודייה</span><span class="coverage-tag">תלמי יחיאל</span><span class="coverage-tag">ברכיה</span><span class="coverage-tag">+9 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#A03C7A"></div>
+      <div class="card-body">
+        <div class="card-name">אופקים</div>
+        <div class="card-city"><span>&#127968;</span>אופקים</div>
+        <div class="card-address"><span>&#128205;</span> רח' קבוץ גלויות 57, אופקים</div>
+        <div class="card-row"><span>&#128222;</span> 08-9928438 / 054-8220057</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:Hosenofakim@gmail.com">Hosenofakim@gmail.com</a></div>
+        
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#388315"></div>
+      <div class="card-body">
+        <div class="card-name">אמ"ן - איזור מערב הנגב</div>
+        <div class="card-city"><span>&#127968;</span>נתיבות</div>
+        <div class="card-address"><span>&#128205;</span> חר"ש 76, נתיבות</div>
+        <div class="card-row"><span>&#128222;</span> 055-3063863</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">אשבול</span><span class="coverage-tag">נתיבות</span><span class="coverage-tag">שובל</span><span class="coverage-tag">משמר הנגב</span><span class="coverage-tag">נבטים</span><span class="coverage-tag">חצרים</span><span class="coverage-tag">קלחים</span><span class="coverage-tag">בית קמה</span><span class="coverage-tag">תפרח</span><span class="coverage-tag">גילת</span><span class="coverage-tag">מסלול</span><span class="coverage-tag">פטיש</span><span class="coverage-tag">+19 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#C0570A"></div>
+      <div class="card-body">
+        <div class="card-name">אשכול</div>
+        <div class="card-city"><span>&#127968;</span>מגן</div>
+        
+        <div class="card-row"><span>&#128222;</span> 08-9965264 / 054-4819859</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">ניר עוז</span><span class="coverage-tag">עמיעוז</span><span class="coverage-tag">גבולות</span><span class="coverage-tag">בארי</span><span class="coverage-tag">ניר יצחק</span><span class="coverage-tag">אורים</span><span class="coverage-tag">צאלים</span><span class="coverage-tag">נירים</span><span class="coverage-tag">עין השלושה</span><span class="coverage-tag">מגן</span><span class="coverage-tag">רעים</span><span class="coverage-tag">מבטחים</span><span class="coverage-tag">+20 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#C92D66"></div>
+      <div class="card-body">
+        <div class="card-name">שדרות</div>
+        <div class="card-city"><span>&#127968;</span>שדרות</div>
+        <div class="card-address"><span>&#128205;</span> רח' הרצל 68, שדרות</div>
+        <div class="card-row"><span>&#128222;</span> 08-6611150 / 08-6611140</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:hosen@gvanim.org.il">hosen@gvanim.org.il</a></div>
+        
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#A154B6"></div>
+      <div class="card-body">
+        <div class="card-name">שער הנגב</div>
+        <div class="card-city"><span>&#127968;</span>ספיר</div>
+        
+        <div class="card-row"><span>&#128222;</span> 077-9802755 / 052-6122141</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:hosen@sng.org.il">hosen@sng.org.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">אור הנר</span><span class="coverage-tag">דורות</span><span class="coverage-tag">איבים</span><span class="coverage-tag">ניר עם</span><span class="coverage-tag">רוחמה</span><span class="coverage-tag">גבים</span><span class="coverage-tag">ברור חיל</span><span class="coverage-tag">מפלסים</span><span class="coverage-tag">ארז</span><span class="coverage-tag">יכיני</span><span class="coverage-tag">נחל עוז</span><span class="coverage-tag">כפר עזה</span><span class="coverage-tag">+1 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#017FA6"></div>
+      <div class="card-body">
+        <div class="card-name">שדות נגב</div>
+        <div class="card-city"><span>&#127968;</span>מעגלים</div>
+        <div class="card-address"><span>&#128205;</span> מועצה אזורית שדות נגב, מעגלים</div>
+        <div class="card-row"><span>&#128222;</span> 08-9941091 / 076-5322041</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:hosen2@sn.matnasim.co.il">hosen2@sn.matnasim.co.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">שרשרת</span><span class="coverage-tag">שוקדה</span><span class="coverage-tag">סעד</span><span class="coverage-tag">תקומה</span><span class="coverage-tag">בית הגדי</span><span class="coverage-tag">שובה</span><span class="coverage-tag">יושיביה</span><span class="coverage-tag">שיבולים</span><span class="coverage-tag">זמרת</span><span class="coverage-tag">מעגלים</span><span class="coverage-tag">תושיה</span><span class="coverage-tag">כפר מימון</span><span class="coverage-tag">+4 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#27665F"></div>
+      <div class="card-body">
+        <div class="card-name">חברה בדואית</div>
+        <div class="card-city"><span>&#127968;</span>באר שבע</div>
+        <div class="card-address"><span>&#128205;</span> רח' שז"ר זלמן 35, בית נועם, באר שבע</div>
+        <div class="card-row"><span>&#128222;</span> 072-2212788</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:nhb@itc-office.org.il">nhb@itc-office.org.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">תל שבע</span><span class="coverage-tag">כסיפה</span><span class="coverage-tag">לקיה</span><span class="coverage-tag">רהט</span><span class="coverage-tag">ערערה-בנגב</span><span class="coverage-tag">שגב-שלום</span><span class="coverage-tag">חורה</span><span class="coverage-tag">אבו קורינאת (יישוב)</span><span class="coverage-tag">מכחול</span><span class="coverage-tag">תראבין א-צאנע</span><span class="coverage-tag">קצר א-סר</span><span class="coverage-tag">ביר הדאג'</span><span class="coverage-tag">+4 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#2D6A4F"></div>
+      <div class="card-body">
+        <div class="card-name">עציון</div>
+        <div class="card-city"><span>&#127968;</span>אפרת</div>
+        <div class="card-address"><span>&#128205;</span> רח' בועז 1, אפרת</div>
+        <div class="card-row"><span>&#128222;</span> 058-3989550</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:mhetzion1@itc-office.org.il">mhetzion1@itc-office.org.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">כפר עציון</span><span class="coverage-tag">בר כוכבא</span><span class="coverage-tag">מגדל עוז</span><span class="coverage-tag">תקוע</span><span class="coverage-tag">ראש צורים</span><span class="coverage-tag">הר גילה</span><span class="coverage-tag">אלון שבות</span><span class="coverage-tag">אלעזר</span><span class="coverage-tag">אפרת</span><span class="coverage-tag">מעלה עמוס</span><span class="coverage-tag">נווה דניאל</span><span class="coverage-tag">נוקדים</span><span class="coverage-tag">+4 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#F4A261"></div>
+      <div class="card-body">
+        <div class="card-name">שומרון</div>
+        <div class="card-city"><span>&#127968;</span>קרני שומרון</div>
+        
+        <div class="card-row"><span>&#128222;</span> 055-2779285</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:mmhsh@itc-office.org.il">mmhsh@itc-office.org.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">קדומים</span><span class="coverage-tag">סלעית</span><span class="coverage-tag">ריחן</span><span class="coverage-tag">מבוא דותן</span><span class="coverage-tag">אריאל</span><span class="coverage-tag">שבי שומרון</span><span class="coverage-tag">כפר תפוח</span><span class="coverage-tag">אלון מורה</span><span class="coverage-tag">קרני שומרון</span><span class="coverage-tag">חיננית</span><span class="coverage-tag">יקיר</span><span class="coverage-tag">שקד</span><span class="coverage-tag">+17 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#264653"></div>
+      <div class="card-body">
+        <div class="card-name">בנימין</div>
+        <div class="card-city"><span>&#127968;</span>כוכב יעקב</div>
+        <div class="card-address"><span>&#128205;</span> אזור תעשיה שער בנימין, רחוב האומן, כוכב יעקב</div>
+        <div class="card-row"><span>&#128222;</span> 02-5848600</div>
+        <div class="card-row"><span>&#9993;</span> <a href="mailto:hosen@binyamin.org.il">hosen@binyamin.org.il</a></div>
+        <div class="card-coverage"><span class="coverage-tag">כוכב השחר</span><span class="coverage-tag">רימונים</span><span class="coverage-tag">בית אל</span><span class="coverage-tag">בית חורון</span><span class="coverage-tag">מצפה יריחו</span><span class="coverage-tag">עפרה</span><span class="coverage-tag">כפר אדומים</span><span class="coverage-tag">שילה</span><span class="coverage-tag">גבעון החדשה</span><span class="coverage-tag">בית אריה</span><span class="coverage-tag">ניל"י</span><span class="coverage-tag">עטרת</span><span class="coverage-tag">+15 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#6A4C93"></div>
+      <div class="card-body">
+        <div class="card-name">יהודה</div>
+        <div class="card-city"><span>&#127968;</span>קרית ארבע</div>
+        
+        <div class="card-row"><span>&#128222;</span> 02-9969560 / 055-9534177</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">שני</span><span class="coverage-tag">חברון</span><span class="coverage-tag">קרית ארבע</span><span class="coverage-tag">כרמל</span><span class="coverage-tag">מעון</span><span class="coverage-tag">תלם</span><span class="coverage-tag">אשכולות</span><span class="coverage-tag">נגוהות</span><span class="coverage-tag">טנא</span><span class="coverage-tag">עתניאל</span><span class="coverage-tag">סוסיה</span><span class="coverage-tag">אדורה</span><span class="coverage-tag">+4 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#8AC926"></div>
+      <div class="card-body">
+        <div class="card-name">גליל מזרחי</div>
+        <div class="card-city"><span>&#127968;</span>קרית שמונה</div>
+        <div class="card-address"><span>&#128205;</span> מרכז העסקים צומת כוח, אשכול גליל מזרחי, קרית שמונה</div>
+        <div class="card-row"><span>&#128222;</span> 04-7702647</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">ראש פינה</span><span class="coverage-tag">יסוד המעלה</span><span class="coverage-tag">גדות</span><span class="coverage-tag">מטולה</span><span class="coverage-tag">כפר גלעדי</span><span class="coverage-tag">איילת השחר</span><span class="coverage-tag">חולתה</span><span class="coverage-tag">דפנה</span><span class="coverage-tag">דן</span><span class="coverage-tag">מחניים</span><span class="coverage-tag">עמיר</span><span class="coverage-tag">בית הלל</span><span class="coverage-tag">+89 נוספות</span></div>
+      </div>
+    </div>
+    <div class="center-card">
+      <div class="card-header-bar" style="background:#FB8500"></div>
+      <div class="card-body">
+        <div class="card-name">גליל מערבי</div>
+        <div class="card-city"><span>&#127968;</span>כברי</div>
+        
+        <div class="card-row"><span>&#128222;</span> 04-7702647</div>
+        
+        <div class="card-coverage"><span class="coverage-tag">חניתה</span><span class="coverage-tag">פקיעין חדשה</span><span class="coverage-tag">שבי ציון</span><span class="coverage-tag">עין המפרץ</span><span class="coverage-tag">אילון</span><span class="coverage-tag">כפר מסריק</span><span class="coverage-tag">אפק</span><span class="coverage-tag">מצובה</span><span class="coverage-tag">עברון</span><span class="coverage-tag">רגבה</span><span class="coverage-tag">יחיעם</span><span class="coverage-tag">שמרת</span><span class="coverage-tag">+58 נוספות</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ── -->
+<footer class="moh-footer">
+  <p>
+    נתונים: <a href="https://data.gov.il" target="_blank">data.gov.il</a> &nbsp;|&nbsp;
+    מאגר: <a href="https://data.gov.il/dataset/resilience-centers" target="_blank">מרכזי חוסן</a> &nbsp;|&nbsp;
+    &copy; משרד הבריאות
+  </p>
+</footer>
+
+</body>
+</html>
